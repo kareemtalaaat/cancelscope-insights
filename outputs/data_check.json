@@ -1,0 +1,38 @@
+{
+  "rows": 119390,
+  "duplicate_rows": 31994,
+  "rows_deduplicated": 87396,
+  "cancel_rate_all": 0.37041628277075134,
+  "cancel_rate_deduplicated": 0.27489816467572886,
+  "per_hotel": {
+    "City Hotel": {
+      "rate": 0.41726963317786464,
+      "n": 79330
+    },
+    "Resort Hotel": {
+      "rate": 0.27763354967548676,
+      "n": 40060
+    }
+  },
+  "per_hotel_deduplicated": {
+    "City Hotel": {
+      "rate": 0.3003855656210227,
+      "n": 53428
+    },
+    "Resort Hotel": {
+      "rate": 0.23480923221855865,
+      "n": 33968
+    }
+  },
+  "missing": {
+    "children": 4,
+    "country": 488,
+    "agent": 16340,
+    "company": 112593
+  },
+  "years": [
+    2015,
+    2016,
+    2017
+  ]
+}
