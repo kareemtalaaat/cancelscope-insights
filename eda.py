@@ -1,13 +1,4 @@
-"""CancelScope: exploratory analysis, confidence intervals and hypothesis tests.
-
-Run after check_data.py:
-
-    python eda.py
-
-Every number printed here is used in EDA_REPORT.md. Figures go to figures/, the interactive
-chart to figures/cancel_rate_lead_band_exploratory.html, and the finding log to
-findings_log.csv.
-"""
+"""CancelScope: exploratory analysis, confidence intervals and hypothesis tests. Run after check_data.py: python eda.py Every number printed here is used in EDA_REPORT.md. Figures go to figures/, the interactive chart to figures/cancel_rate_lead_band_exploratory.html, and the finding log to findings_log.csv."""
 
 from pathlib import Path
 

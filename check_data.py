@@ -1,9 +1,4 @@
-"""CancelScope data check: shape, types, missing values, duplicates, time range, rates.
-
-Run before any analysis chart:
-
-    python check_data.py
-"""
+"""CancelScope data check: shape, types, missing values, duplicates, time range, rates. Run before any analysis chart: python check_data.py"""
 
 import json
 from pathlib import Path
