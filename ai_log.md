@@ -47,7 +47,7 @@ agents. Columns: market_segment, is_canceled. Chart: sorted bar chart.
 repeat flag.
 
 5. Summer cancellations are caused by guests finding cheaper holidays elsewhere, which is why
-August peaks at 32.2%. Columns: arrival_date_month, is_canceled. Chart: line chart by month.
+August peaks at 29.3%. Columns: arrival_date_month, is_canceled. Chart: line chart by month.
 ```
 
 ## The three-way check of every suggestion
@@ -57,12 +57,20 @@ support it, (c) does the wording overclaim.
 
 | # | Column exists? | Numbers and group sizes | Wording | Verdict |
 | --- | --- | --- | --- | --- |
-| 1 | Yes, `deposit_type` and `is_canceled` | The 94.7% is right (983 of 1,038) but the group is 1,038 bookings, 1.2% of the file, and the suggestion reads the direction backwards: non-refundable bookings cancel *more*, not less | "should stop taking non-refundable bookings to cut cancellations" is a causal instruction the data cannot support | **REJECTED**: the rate is real, the direction and the recommendation are not |
-| 2 | Yes, `lead_time` banded | 8.4% at 0-7 days (n=18,304) against 39.7% at 181+ days (n=11,765), both far above the 100-booking floor | "a reminder at 30 days should cut cancellations" is a causal claim about an untested intervention | **ACCEPTED for the association, REWORDED**: the report states the association and lists the reminder as a next step to test |
-| 3 | Yes, `market_segment` | Corporate 12.1% (n=4,212), Online TA 35.4% (n=51,618) | "safe segment" overstates a rate on a 4,212-booking slice | **ACCEPTED, REWORDED** to "lowest cancellation rate among the large segments" |
-| 4 | Yes, `is_repeated_guest` | 7.6% for repeat guests (n=3,415) against 28.3% for others (n=83,981) | The claim is descriptive, not causal | **ACCEPTED** |
-| 5 | Yes, `arrival_date_month` | August 32.2% (n=11,257) against November 21.1% (n=4,995): the seasonal pattern is real | "caused by guests finding cheaper holidays elsewhere" invents a reason the file cannot show | **REJECTED**: keep the pattern, drop the cause |
+| 1 | Yes, `deposit_type` and `is_canceled` | The 93.0% is right (652 of 701) but the group is 701 bookings, 1.3% of the exploration rows, and the suggestion reads the direction backwards: non-refundable bookings cancel *more*, not less | "should stop taking non-refundable bookings to cut cancellations" is a causal instruction the data cannot support | **REJECTED**: the rate is real, the direction and the recommendation are not |
+| 2 | Yes, `lead_time` banded | 8.6% at 0-7 days (n=12,848) against 34.8% at 181+ days (n=6,231), both far above the 100-booking floor | "a reminder at 30 days should cut cancellations" is a causal claim about an untested intervention | **ACCEPTED for the association, REWORDED**: the report states the association and lists the reminder as a next step to test |
+| 3 | Yes, `market_segment` | Corporate 11.4% (n=2,976), Online TA 32.5% (n=31,046) | "safe segment" overstates a rate on a 2,976-booking slice | **ACCEPTED, REWORDED** to "lowest cancellation rate among the large segments" |
+| 4 | Yes, `is_repeated_guest` | 9.8% for repeat guests (n=2,047) against 25.6% for others (n=53,657) | The claim is descriptive, not causal | **ACCEPTED** |
+| 5 | Yes, `arrival_date_month` | August 29.3% (n=6,876) against November 21.1% (n=4,995): the seasonal pattern is real | "caused by guests finding cheaper holidays elsewhere" invents a reason the file cannot show | **REJECTED**: keep the pattern, drop the cause |
 
 Three of the five suggestions changed before use: one rejected outright, one rejected for its
 cause, one reworded from "safe" to a rate statement, and one causal phrase removed from an
 otherwise usable finding.
+
+## Revision note, 23 December 2026
+
+Every number in this log was recomputed on the exploration scope used by the final report, the
+55,704 de-duplicated bookings arriving in 2015 and 2016, after the 2017 holdout was removed from
+the exploration. The verdicts did not change; the figures did, and they now match `EDA_REPORT.md`
+and `findings_log.csv` exactly. The AI assistance in this revision was the same kind as before:
+proposed wording and suggested fixes, checked against the data by hand before use.
