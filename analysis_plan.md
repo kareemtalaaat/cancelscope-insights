@@ -98,3 +98,11 @@ That contaminated the holdout, and the grader said so. The scopes in the table a
 tightened to the 2015-2016 exploration years, the 2017 rows were removed from every exploratory
 step, and the holdout check was rewritten to compare like months with like. The change is recorded
 here rather than silently applied, and every number in `EDA_REPORT.md` was recomputed afterwards.
+
+### The second pre-registered question (written 24 December, before it was run)
+
+Question: among the 2017 arrivals, do repeat guests cancel less than first-time guests?
+H0: the two rates are equal (two-sided, **alpha 0.01**). H1: repeat guests cancel less.
+Why a different alpha: this is a second read of rows already used once, so the bar is raised.
+What it cannot be: a clean holdout test. The disclosure is in EDA_REPORT.md under "What went wrong
+earlier, stated plainly", and the result stays EXPLORATORY whatever it shows.

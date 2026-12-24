@@ -197,6 +197,36 @@ def main():
         "source": "own analysis",
     })
 
+    header("6b. The second pre-registered question, and the contamination disclosure")
+    print("written down before this run, for a different question, with its own alpha:")
+    print("  H0: among the 2017 arrivals the cancellation rate is the same for repeat guests and "
+          "for first-time guests (two-sided, alpha 0.01); H1: repeat guests cancel less.")
+    print("  disclosure: the 2017 rows were already read once for the lead-time check in section 6, "
+          "so this is a SECOND read of the same rows. It is reported as exploratory and is not a "
+          "clean holdout test.")
+    repeat = holdout[holdout["is_repeated_guest"] == 1]
+    first = holdout[holdout["is_repeated_guest"] == 0]
+    z_rep, p_rep = two_proportion_test(int(repeat["is_canceled"].sum()), len(repeat),
+                                       int(first["is_canceled"].sum()), len(first))
+    print(f"  repeat guests {repeat['is_canceled'].mean():.4f} (n={len(repeat)}), "
+          f"first-time guests {first['is_canceled'].mean():.4f} (n={len(first)})")
+    print(f"  z = {z_rep:.4f}, p = {p_rep:.3e}, alpha 0.01")
+    rep_verdict = ("significant at 0.01" if p_rep < 0.01 else "not significant at 0.01")
+    print(f"  verdict: {rep_verdict}; the difference is "
+          f"{'in the predicted direction' if repeat['is_canceled'].mean() < first['is_canceled'].mean() else 'opposite to the prediction'}")
+    findings.append({
+        "finding": "repeat guests cancel less than first-time guests (second pre-registered question)",
+        "label": "EXPLORATORY",
+        "number": f"{HOLDOUT_YEAR} arrivals, second read: repeat guests "
+                  f"{repeat['is_canceled'].mean():.1%} (n={len(repeat)}) against first-time guests "
+                  f"{first['is_canceled'].mean():.1%} (n={len(first)}), z={z_rep:.2f}, "
+                  f"p={p_rep:.2e}, alpha 0.01",
+        "n": len(holdout), "figure": "none (table only)", "script": "evidence.py section 6b",
+        "caveat": "Second read of the same 2017 rows, after the lead-time check; disclosed as "
+                  "contamination, so this can never be a validated result.",
+        "source": "own analysis",
+    })
+
     header("7. Append the inference rows to the finding log")
     frame = pd.DataFrame(findings)
     if FINDINGS_FILE.exists():

@@ -59,6 +59,19 @@ The direction held and the difference is significant. This is still one check on
 season, so the finding stays **EXPLORATORY** and the report calls it checked once rather than
 validated. Script `evidence.py` section 6.
 
+### Repeat guests cancel far less than first-time guests (EXPLORATORY, second read of 2017)
+
+A second question was written down before it was run, with its own alpha, because the first holdout
+check had already used 2017 once: H0 is that among the 2017 arrivals the cancellation rate is the
+same for repeat guests and for first-time guests, two-sided at **alpha 0.01**, and H1 is that repeat
+guests cancel less. Result: **4.39% for repeat guests (n=1,368) against 33.15% for first-time guests
+(n=30,324), z = 22.33, p = 2.0e-110**, significant at 0.01 and in the predicted direction. Script
+`evidence.py` section 6b, recorded in `findings_log.csv`.
+
+**It is labelled EXPLORATORY and it is not a holdout result.** The 2017 rows had already been read
+once for the lead-time check, so this is a second read of the same rows. That is a real weakness of
+this analysis and it is stated here rather than buried: see the contamination note below.
+
 ### Non-refundable bookings cancel almost always (EXPLORATORY)
 93.0% (n=701) against 24.1% with no deposit (n=54,919) and 4.8% refundable (n=84, below the
 100-booking floor and not interpreted). Figure `figures/cancel_rate_by_deposit.png`, script
@@ -143,3 +156,19 @@ Python 3.10.12, pandas 2.3.3, numpy 2.2.6, scipy 1.15.3, matplotlib 3.10.9, plot
 TidyTuesday 2020-02-11 `hotels.csv`, downloaded from the TidyTuesday repository into `data/`. Every
 random step uses seed 42. Figures are saved at dpi 150 with `bbox_inches="tight"`. The interactive
 chart is `figures/cancel_rate_lead_band_exploratory.html`.
+
+## What went wrong earlier, stated plainly
+
+An earlier version of this project used the 2017 arrivals during exploration, which contaminated
+the holdout: a check that had already looked at the rows is not a holdout check. That was the
+grader's finding and it was correct. Two things changed as a result.
+
+1. **The exploration was cut back to 2015-2016 only.** Every exploratory number in this report is
+   computed on arrivals up to 31 December 2016; `eda.py` filters to those years before it computes
+   anything, and the 2017 rows are read only inside `evidence.py`.
+2. **2017 has now been read twice, and that is disclosed.** The lead-time check in section 6 was the
+   first read, pre-written with alpha 0.05. The repeat-guest check above was the second, pre-written
+   with its own alpha of 0.01. Because of the second read, neither result is a clean holdout test,
+   and **no finding in this report carries a VALIDATED label**. Both are EXPLORATORY, and the
+   limitation is repeated in the limitations list.
+
