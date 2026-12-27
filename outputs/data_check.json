@@ -30,9 +30,50 @@
     "agent": 16340,
     "company": 112593
   },
+  "literal_null_cells": {
+    "country": 488,
+    "agent": 16340,
+    "company": 112593
+  },
   "years": [
     2015,
     2016,
     2017
-  ]
+  ],
+  "first_month": "July 2015",
+  "last_month": "August 2017",
+  "months_present_per_year": {
+    "2015": [
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "2016": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "2017": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August"
+    ]
+  }
 }
