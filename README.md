@@ -61,6 +61,7 @@ check, not a validation.
 - `figures/` - nine figures, one per finding, plus an exploratory HTML view
 - `outputs/data_check.json` - row counts, duplicates, missingness
 - `ai_log.md` - where AI assistance was used and what was checked by hand
+- `EXPLAIN_YOUR_WORK.md` - the written explanation of the work, its decisions and its limits
 
 ## Reproduce
 
